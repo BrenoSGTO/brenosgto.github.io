@@ -2358,3 +2358,146 @@ section {
     gap: 1.5rem;
   }
 }
+
+/* ==========================================================================
+   IMAGENS RESPONSIVAS, ACESSIBILIDADE E REGISTRO DE RESPOSTAS
+   ========================================================================== */
+picture {
+  display: contents;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 4000;
+  background: var(--earth-dark);
+  color: #fff;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius-full);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
+}
+
+:focus-visible,
+.radio-attendance-card:has(input:focus-visible),
+.custom-price-input-wrap:focus-within {
+  outline: 3px solid var(--sunset-coral-dark);
+  outline-offset: 3px;
+}
+
+.custom-price-input:focus-visible {
+  outline: none;
+}
+
+.campo-isca {
+  position: absolute;
+  left: -9999px;
+}
+
+.pix-qr-container[hidden] {
+  display: none;
+}
+
+.guestbook-empty {
+  background: #fff;
+  border: 1.5px dashed var(--sand-300);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.guestbook-empty[hidden] {
+  display: none;
+}
+
+.message-body {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.btn-primary[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* Em telas de 320px, o conteúdo não empurra a coluna para fora da página */
+.hero-grid > *,
+.rsvp-form-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  /* Menu fechado não recebe foco pelo teclado nem pelo leitor de tela */
+  .nav-links {
+    visibility: hidden;
+  }
+
+  .nav-links.active {
+    visibility: visible;
+  }
+
+  .nav-links a {
+    transition: none;
+  }
+
+  /* O texto sobre a aquarela não cabia em 220px e a etiqueta saía cortada */
+  .venue-panoramic-img-wrap {
+    aspect-ratio: auto;
+    height: 300px;
+  }
+
+  /* Sem isto, o fim da descrição do look ficava cortado e sem rolagem */
+  .lookbook-modal-content {
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .mobile-menu-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .modal-close-btn {
+    width: 44px;
+    height: 44px;
+    z-index: 6;
+  }
+
+  /* Abaixo de 16px o iPhone dá zoom sozinho ao tocar no campo */
+  .form-input,
+  .form-select,
+  .form-textarea {
+    font-size: 1rem;
+  }
+
+  .toast-notice {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    justify-content: center;
+    text-align: center;
+    border-radius: var(--radius-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
