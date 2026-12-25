@@ -23,14 +23,15 @@ Site de casamento moderno, elegante e responsivo com temática rústico chique /
 
 4. **Confirmação de Presença (RSVP):**
    - Formulário completo para os convidados (nome, WhatsApp, quantidade de convidados, restrições alimentares).
-   - Salva confirmações no navegador e gera botão para enviar a confirmação formatada direto para o WhatsApp dos noivos (`(13) 99776-6522`)!
+   - Com o registro ligado, grava a resposta em uma planilha Google do casal. Desligado (padrão), leva o convidado ao WhatsApp e avisa que nada foi registrado ainda.
 
 5. **Lista de Presentes com Cotas PIX:**
    - Cards com presentes divertidos da lua de mel (Café na cama, Jantar romântico, Passeio de barco, Dia de Spa, Passagens, Cota livre).
    - Modal com **QR Code dinâmico**, botão com **1 clique para "Copiar Chave PIX"** (`13997766522`) e link para avisar no WhatsApp.
 
-6. **Mural de Recados Interativo:**
-   - Convidados podem deixar mensagens carinhosas que aparecem instantaneamente no site.
+6. **Mural de Recados:**
+   - Com o registro ligado, os recados vão para a planilha e aparecem no site depois de aprovados. Desligado, seguem pelo WhatsApp.
+   - Como ligar: [`registro/COMO-LIGAR.md`](registro/COMO-LIGAR.md).
 
 7. **Dicas para Convidados:**
    - Informações sobre hospedagem parceira, salões de beleza e estacionamento na fazenda.
@@ -53,3 +54,11 @@ Site de casamento moderno, elegante e responsivo com temática rústico chique /
 4. Em **Branch**, selecione `main` e a pasta `/ (root)`. Clique em **Save**.
 5. Pronto! Em 1 minuto o site estará no ar no endereço:
    `https://SEU_USUARIO.github.io/casamento`
+
+---
+
+## 🛠️ Manutenção
+
+- **Fotos:** o site usa cópias WebP de `assets/images/otimizadas`; os originais ficam intactos como reserva. Depois de trocar uma foto, rode `py tools/otimizar_imagens.py` (precisa do Pillow) e, se o nome for novo, atualize o `index.html`.
+- **Testes:** `py tests/test_site.py` (precisa de `playwright` e `opencv-python-headless`, e usa o Chrome instalado). Nenhum dado sai do computador.
+- **Biblioteca de terceiros:** `assets/js/vendor/qrcode.js` é o qrcode-generator 1.4.4, de Kazuhiko Arase (licença MIT).

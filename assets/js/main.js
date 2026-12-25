@@ -4,6 +4,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initModals();
   initNavbar();
   initScrollReveal();
   initCountdown();
@@ -34,22 +35,35 @@ function initNavbar() {
   const navLinks = document.querySelector('.nav-links');
   const links = document.querySelectorAll('.nav-link, .nav-cta-btn');
 
-  window.addEventListener('scroll', () => {
+  const onScroll = () => {
     if (window.scrollY > 40) {
       header.classList.add('scrolled');
     } else {
       header.classList.remove('scrolled');
     }
-  });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   if (toggleBtn && navLinks) {
-    toggleBtn.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
+    const setMenu = (open) => {
+      navLinks.classList.toggle('active', open);
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      toggleBtn.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+    };
+
+    toggleBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('active')));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+        setMenu(false);
+        toggleBtn.focus();
+      }
     });
 
     links.forEach(link => {
       link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
+        setMenu(false);
       });
     });
   }
@@ -106,7 +120,7 @@ function initScrollReveal() {
    3. CONTAGEM REGRESSIVA (COUNTDOWN)
    ========================================================================== */
 function initCountdown() {
-  const weddingDate = new Date('2027-11-20T16:30:00').getTime();
+  const weddingDate = new Date('2027-11-20T16:30:00-03:00').getTime();
 
   const daysEl = document.getElementById('cd-days');
   const hoursEl = document.getElementById('cd-hours');
@@ -150,9 +164,12 @@ function initGiftFilters() {
   const giftCards = document.querySelectorAll('.gift-card');
 
   filterBtns.forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
     btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      filterBtns.forEach(b => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
 
       const selectedCategory = btn.getAttribute('data-filter');
 
@@ -217,9 +234,35 @@ function generatePixCopyPaste(amountNumber) {
   return payload + crc;
 }
 
+// Biblioteca de QR Code (local) carregada só quando alguém abre um presente
+let qrLibPromise = null;
+function loadQrLib() {
+  if (!qrLibPromise) {
+    qrLibPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'assets/js/vendor/qrcode.js?v=1.4.4';
+      script.onload = () => resolve(window.qrcode);
+      script.onerror = () => {
+        qrLibPromise = null;
+        script.remove();
+        reject(new Error('QR Code indisponível'));
+      };
+      document.head.appendChild(script);
+    });
+  }
+  return qrLibPromise;
+}
+
+async function createQrDataUrl(text) {
+  const qrcode = await loadQrLib();
+  const qr = qrcode(0, 'M');
+  qr.addData(text);
+  qr.make();
+  return qr.createDataURL(6, 24);
+}
+
 function initGiftsModal() {
   const modal = document.getElementById('pix-modal');
-  const modalClose = document.getElementById('pix-modal-close');
   const giftButtons = document.querySelectorAll('.btn-gift-action');
   const directPixBtn = document.getElementById('copy-direct-pix-btn');
 
@@ -232,7 +275,7 @@ function initGiftsModal() {
   const pixQrImage = document.getElementById('pix-qr-img');
   const notifyWhatsBtn = document.getElementById('notify-pix-whats');
 
-  let currentPixPayload = PIX_KEY_RAW;
+  let currentPixPayload = generatePixCopyPaste();
 
   // Botão da barra rápida de copiar a chave telefone
   if (directPixBtn) {
@@ -257,7 +300,13 @@ function initGiftsModal() {
       if (rawPriceAttr === 'custom') {
         const customInput = document.getElementById('custom-gift-input');
         const val = customInput ? parseFloat(customInput.value) : NaN;
-        if (!isNaN(val) && val > 0) {
+        const typedSomething = customInput && (customInput.value !== '' || customInput.validity.badInput);
+        if (typedSomething && !(val >= 1 && val <= 999999.99)) {
+          showToast('Digite um valor a partir de R$ 1,00 ou deixe em branco para escolher no banco.');
+          customInput.focus();
+          return;
+        }
+        if (val >= 1) {
           numericAmount = val;
           displayPrice = `R$ ${val.toFixed(2).replace('.', ',')}`;
         } else {
@@ -273,7 +322,11 @@ function initGiftsModal() {
 
       if (modalGiftIcon) {
         if (thumbImg) {
-          modalGiftIcon.innerHTML = `<img src="${thumbImg.src}" alt="${title}" class="gift-thumb-img">`;
+          const thumb = document.createElement('img');
+          thumb.src = thumbImg.currentSrc || thumbImg.src;
+          thumb.alt = '';
+          thumb.className = 'gift-thumb-img';
+          modalGiftIcon.replaceChildren(thumb);
         } else if (iconEl) {
           modalGiftIcon.innerHTML = iconEl.innerHTML;
         } else {
@@ -284,9 +337,17 @@ function initGiftsModal() {
       if (modalGiftValue) modalGiftValue.innerText = displayPrice;
       if (pixKeyDisplay) pixKeyDisplay.innerText = currentPixPayload;
 
-      // Gera QR Code escaneável pelo app do banco
+      // Gera o QR Code no próprio aparelho, sem depender de outro site
       if (pixQrImage) {
-        pixQrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(currentPixPayload)}`;
+        const payload = currentPixPayload;
+        const qrBox = pixQrImage.parentElement;
+        pixQrImage.removeAttribute('src');
+        qrBox.hidden = false;
+        createQrDataUrl(payload).then(url => {
+          if (payload === currentPixPayload) pixQrImage.src = url;
+        }).catch(() => {
+          if (payload === currentPixPayload) qrBox.hidden = true;
+        });
       }
 
       // Link do WhatsApp para avisar a Maria Helena e o Breno
@@ -297,14 +358,6 @@ function initGiftsModal() {
 
       openModal(modal);
     });
-  });
-
-  if (modalClose) {
-    modalClose.addEventListener('click', () => closeModal(modal));
-  }
-
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal(modal);
   });
 
   if (copyPayloadBtn) {
@@ -320,199 +373,338 @@ function initGiftsModal() {
   }
 }
 
-function copyToClipboard(text, successMsg) {
-  navigator.clipboard.writeText(text).then(() => {
+async function copyToClipboard(text, successMsg) {
+  try {
+    await navigator.clipboard.writeText(text);
     showToast(successMsg);
-  }).catch(() => {
-    showToast(`Copie a chave: ${PIX_KEY_FORMATTED}`);
-  });
+    return;
+  } catch (err) {
+    // Navegadores embutidos (Instagram, Facebook) costumam bloquear a API: tenta o modo antigo
+  }
+
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px;';
+  // Dentro do modal aberto, porque ele mantém o foco preso
+  (document.querySelector('.modal-overlay.active') || document.body).appendChild(area);
+  const previousFocus = document.activeElement;
+  area.select();
+  let copied = false;
+  try {
+    copied = document.execCommand('copy');
+  } catch (err) {
+    copied = false;
+  }
+  area.remove();
+  if (previousFocus) previousFocus.focus();
+
+  showToast(copied ? successMsg : 'Não foi possível copiar. Toque e segure o código para copiar.');
 }
 
+/* ==========================================================================
+   MODAIS: ABRIR, FECHAR E FOCO
+   ========================================================================== */
+let modalReturnFocus = null;
+
 function openModal(modal) {
+  modalReturnFocus = document.activeElement;
+  modal.inert = false;
   modal.classList.add('active');
   document.body.style.overflow = 'hidden';
+  const closeBtn = modal.querySelector('.modal-close-btn');
+  if (closeBtn) closeBtn.focus({ preventScroll: true });
 }
 
 function closeModal(modal) {
   modal.classList.remove('active');
+  modal.inert = true;
   document.body.style.overflow = '';
+  if (modalReturnFocus) modalReturnFocus.focus({ preventScroll: true });
+  modalReturnFocus = null;
 }
 
-/* ==========================================================================
-   6. FORMULÁRIO DE RSVP (CONFIRMAÇÃO DE PRESENÇA)
-   ========================================================================== */
-function initRSVPForm() {
-  const form = document.getElementById('rsvp-form');
-  const guestsSelect = document.getElementById('rsvp-guests');
-  const companionsWrap = document.getElementById('companions-field-wrap');
-  const successModal = document.getElementById('rsvp-success-modal');
-  const successClose = document.getElementById('rsvp-success-close');
-
-  if (!form) return;
-
-  // Exibir campo de nome dos acompanhantes se selecionar 2 ou mais pessoas
-  if (guestsSelect && companionsWrap) {
-    guestsSelect.addEventListener('change', () => {
-      if (parseInt(guestsSelect.value, 10) > 1) {
-        companionsWrap.style.display = 'flex';
-      } else {
-        companionsWrap.style.display = 'none';
-      }
-    });
-  }
-
-  // Seleção visual dos botões de rádio Sim / Não
-  const radioCards = document.querySelectorAll('.radio-attendance-card');
-  radioCards.forEach(card => {
-    card.addEventListener('click', () => {
-      radioCards.forEach(c => c.classList.remove('selected'));
-      card.classList.add('selected');
-      const radio = card.querySelector('input[type="radio"]');
-      if (radio) radio.checked = true;
+function initModals() {
+  document.querySelectorAll('.modal-overlay').forEach(modal => {
+    modal.inert = true; // Fechado: fora do alcance do teclado e do leitor de tela
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal || e.target.closest('.modal-close-btn, #reply-dismiss')) closeModal(modal);
     });
   });
 
-  form.addEventListener('submit', (e) => {
+  document.addEventListener('keydown', (e) => {
+    const modal = document.querySelector('.modal-overlay.active');
+    if (!modal) return;
+
+    if (e.key === 'Escape') {
+      closeModal(modal);
+    } else if (e.key === 'Tab') {
+      const items = Array.from(modal.querySelectorAll('a[href], button:not([disabled])'))
+        .filter(el => el.offsetParent !== null);
+      const first = items[0];
+      const last = items[items.length - 1];
+      const outside = !modal.contains(document.activeElement);
+      if (e.shiftKey && (outside || document.activeElement === first)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (outside || document.activeElement === last)) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+}
+
+/* ==========================================================================
+   6. REGISTRO DE RESPOSTAS (configurado em assets/js/config.js)
+   ========================================================================== */
+function getRegistryUrl() {
+  const url = String((window.CASAMENTO_CONFIG || {}).registroUrl || '').trim();
+  return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url) ? url : '';
+}
+
+async function callRegistry(options = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 25000);
+  try {
+    // Corpo em texto simples: o Apps Script não responde à verificação prévia (CORS) de JSON
+    const response = await fetch(getRegistryUrl(), { ...options, signal: controller.signal });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const result = await response.json();
+    if (!result || result.ok !== true) throw new Error((result && result.erro) || 'resposta inválida');
+    return result;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function newSubmissionId() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+}
+
+function whatsappLink(text) {
+  return `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(text)}`;
+}
+
+function showReply({ title, text, button, message }) {
+  const modal = document.getElementById('reply-modal');
+  document.getElementById('reply-title').textContent = title;
+  document.getElementById('reply-text').textContent = text;
+  const link = document.getElementById('reply-whatsapp');
+  link.textContent = button;
+  link.href = whatsappLink(message);
+  openModal(modal);
+}
+
+/**
+ * Liga um formulário ao registro. O convidado só vê "registrado" quando o
+ * registro responde que gravou; em qualquer outro caso, segue pelo WhatsApp.
+ */
+function setupReplyForm(form, { read, off, success, failure }) {
+  const button = form.querySelector('button[type="submit"]');
+  let lastContent = '';
+  let submissionId = '';
+
+  if (getRegistryUrl()) {
+    form.querySelectorAll('[data-texto-ligado]').forEach(el => {
+      el.textContent = el.getAttribute('data-texto-ligado');
+    });
+  }
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (button.disabled) return;
 
-    const name = form.elements['name'] ? form.elements['name'].value.trim() : '';
-    const phone = form.elements['phone'] ? form.elements['phone'].value.trim() : '';
-    const guests = form.elements['guests'] ? form.elements['guests'].value : '1';
-    const companions = form.elements['companions'] ? form.elements['companions'].value.trim() : '';
-    const diet = form.elements['diet'] ? form.elements['diet'].value.trim() : '';
-    const attending = form.querySelector('input[name="attending"]:checked')?.value || 'sim';
+    const data = read();
+    if (!data) return;
 
-    if (!name) {
-      showToast('Por favor, informe seu nome completo.');
+    if (!getRegistryUrl()) {
+      showReply(off(data)); // O formulário continua preenchido: nada foi enviado ainda
       return;
     }
 
-    const storedRSVPs = JSON.parse(localStorage.getItem('wedding_rsvps') || '[]');
-    storedRSVPs.push({
-      name,
-      phone,
-      guests,
-      companions,
-      diet,
-      attending,
-      timestamp: new Date().toISOString()
-    });
-    localStorage.setItem('wedding_rsvps', JSON.stringify(storedRSVPs));
-
-    const whatsBtn = document.getElementById('rsvp-whatsapp-confirm');
-    if (whatsBtn) {
-      const statusText = attending === 'sim'
-        ? '🎉 SIM, estarei lá comemorando com vocês!'
-        : '😢 Infelizmente não poderei comparecer, mas desejo toda felicidade do mundo!';
-
-      let msg = `Olá Maria Helena e Breno! 🌺 Confirmei minha presença pelo site do casamento:\n\n*Nome:* ${name}\n*Status:* ${statusText}\n*Total de pessoas:* ${guests}`;
-      if (companions && parseInt(guests, 10) > 1) {
-        msg += `\n*Acompanhante(s):* ${companions}`;
-      }
-      if (diet) {
-        msg += `\n*Observações/Música:* ${diet}`;
-      }
-
-      whatsBtn.href = `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(msg)}`;
+    // Tentar de novo com o mesmo conteúdo usa o mesmo código e não duplica a linha
+    const content = JSON.stringify(data);
+    if (content !== lastContent) {
+      lastContent = content;
+      submissionId = newSubmissionId();
     }
 
-    if (successModal) {
-      openModal(successModal);
-    } else {
-      showToast('🌺 Confirmação registrada com sucesso!');
+    const label = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Enviando...';
+    let saved = false;
+    try {
+      await callRegistry({
+        method: 'POST',
+        body: JSON.stringify({ ...data, id: submissionId, site: form.elements['site'].value })
+      });
+      saved = true;
+    } catch (err) {
+      console.warn('Registro não confirmado:', err);
     }
+    button.disabled = false;
+    button.textContent = label;
 
-    form.reset();
-    if (companionsWrap) companionsWrap.style.display = 'none';
+    if (saved) {
+      lastContent = '';
+      form.reset();
+    }
+    button.focus({ preventScroll: true });
+    showReply(saved ? success(data) : failure(data));
   });
-
-  if (successClose && successModal) {
-    successClose.addEventListener('click', () => closeModal(successModal));
-  }
 }
 
 /* ==========================================================================
-   7. MURAL DE RECADOS
+   7. CONFIRMAÇÃO DE PRESENÇA (RSVP)
+   ========================================================================== */
+function initRSVPForm() {
+  const form = document.getElementById('rsvp-form');
+  if (!form) return;
+
+  const guestsSelect = document.getElementById('rsvp-guests');
+  const companionsWrap = document.getElementById('companions-field-wrap');
+  const radioCards = form.querySelectorAll('.radio-attendance-card');
+
+  const syncFields = () => {
+    companionsWrap.style.display = parseInt(guestsSelect.value, 10) > 1 ? 'flex' : 'none';
+    radioCards.forEach(card => {
+      card.classList.toggle('selected', card.querySelector('input').checked);
+    });
+  };
+  form.addEventListener('change', syncFields);
+  form.addEventListener('reset', () => setTimeout(syncFields));
+  syncFields(); // O navegador pode restaurar valores ao voltar para a página
+
+  const buildMessage = (data) => {
+    const going = data.vai === 'sim';
+    const statusText = going
+      ? '🎉 SIM, estarei lá comemorando com vocês!'
+      : '😢 Infelizmente não poderei comparecer, mas desejo toda felicidade do mundo!';
+
+    let msg = `Olá Maria Helena e Breno! 🌺 Esta é a minha resposta ao convite de casamento:\n\n*Nome:* ${data.nome}\n*Status:* ${statusText}`;
+    if (going) msg += `\n*Total de pessoas:* ${data.pessoas}`;
+    if (data.acompanhantes) msg += `\n*Acompanhante(s):* ${data.acompanhantes}`;
+    if (data.observacoes) msg += `\n*Observações/Música:* ${data.observacoes}`;
+    return msg;
+  };
+
+  setupReplyForm(form, {
+    read: () => {
+      const value = (name) => form.elements[name].value.trim();
+      const nome = value('name');
+      const telefone = value('phone');
+      if (!nome || !telefone) {
+        showToast('Por favor, informe seu nome completo e WhatsApp.');
+        return null;
+      }
+      const vai = form.elements['attending'].value;
+      const pessoas = value('guests');
+      return {
+        tipo: 'presenca',
+        nome,
+        telefone,
+        vai,
+        pessoas,
+        acompanhantes: vai === 'sim' && parseInt(pessoas, 10) > 1 ? value('companions') : '',
+        observacoes: value('diet')
+      };
+    },
+    off: (data) => ({
+      title: 'Falta só um passo!',
+      text: 'Sua resposta ainda não foi enviada. Toque no botão abaixo e envie a mensagem no WhatsApp para ela chegar até nós:',
+      button: '💬 Enviar Resposta no WhatsApp',
+      message: buildMessage(data)
+    }),
+    success: (data) => ({
+      title: 'Resposta Registrada!',
+      text: 'Muito obrigado pelo carinho! Já recebemos sua resposta. Se quiser, mande também um aviso pelo WhatsApp:',
+      button: '💬 Avisar no WhatsApp',
+      message: buildMessage(data)
+    }),
+    failure: (data) => ({
+      title: 'Não conseguimos confirmar o registro',
+      text: 'Para garantir que sua resposta chegue até nós, envie pelo WhatsApp. Ou feche este aviso e tente de novo:',
+      button: '💬 Enviar Resposta no WhatsApp',
+      message: buildMessage(data)
+    })
+  });
+}
+
+/* ==========================================================================
+   8. MURAL DE RECADOS
    ========================================================================== */
 function initGuestbook() {
   const form = document.getElementById('guestbook-form');
   const container = document.getElementById('guestbook-messages');
-
   if (!form || !container) return;
 
-  const savedMessages = JSON.parse(localStorage.getItem('wedding_guestbook_mb') || '[]');
+  const buildMessage = (data) =>
+    `Olá Maria Helena e Breno! 🌺 Este é o meu recado para vocês:\n\n"${data.recado}"\n\n— ${data.nome}`;
 
-  if (savedMessages.length === 0) {
-    const initialExamples = [
-      {
-        author: "Padrinhos & Amigos",
-        date: "Recente",
-        message: "Maria Helena e Breno, estamos contando os dias para celebrar esse pôr do sol inesquecível com vocês! Que Deus abençoe sempre essa união linda!"
-      },
-      {
-        author: "Tia Lúcia & Família",
-        date: "Há 2 dias",
-        message: "Desde 2022 já sabíamos que vocês tinham nascido um para o outro. Que o cordão de três dobras seja sempre a base do lar de vocês!"
+  setupReplyForm(form, {
+    read: () => {
+      const nome = form.elements['name'].value.trim();
+      const recado = form.elements['message'].value.trim();
+      if (!nome || !recado) {
+        showToast('Por favor, preencha seu nome e recado.');
+        return null;
       }
-    ];
-    initialExamples.forEach(msg => renderMessage(msg, container));
-  } else {
-    savedMessages.forEach(msg => renderMessage(msg, container));
-  }
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const authorInput = document.getElementById('guest-name');
-    const messageInput = document.getElementById('guest-message');
-
-    if (!authorInput || !messageInput) return;
-
-    const author = authorInput.value.trim();
-    const message = messageInput.value.trim();
-
-    if (!author || !message) {
-      showToast('Por favor, preencha seu nome e recado.');
-      return;
-    }
-
-    const newMessage = {
-      author,
-      message,
-      date: 'Agora mesmo'
-    };
-
-    renderMessage(newMessage, container, true);
-
-    savedMessages.unshift(newMessage);
-    localStorage.setItem('wedding_guestbook_mb', JSON.stringify(savedMessages));
-
-    form.reset();
-    showToast('🌺 Recado publicado no mural com carinho!');
+      return { tipo: 'recado', nome, recado };
+    },
+    off: (data) => ({
+      title: 'Falta só um passo!',
+      text: 'Seu recado ainda não foi enviado. Toque no botão abaixo e envie a mensagem no WhatsApp para ele chegar até nós:',
+      button: '💬 Enviar Recado no WhatsApp',
+      message: buildMessage(data)
+    }),
+    success: (data) => ({
+      title: 'Recado Recebido!',
+      text: 'Muito obrigado pelo carinho! Ele aparece no mural depois que a gente aprovar.',
+      button: '💬 Enviar também no WhatsApp',
+      message: buildMessage(data)
+    }),
+    failure: (data) => ({
+      title: 'Não conseguimos confirmar o envio',
+      text: 'Para garantir que seu recado chegue até nós, envie pelo WhatsApp. Ou feche este aviso e tente de novo:',
+      button: '💬 Enviar Recado no WhatsApp',
+      message: buildMessage(data)
+    })
   });
+
+  if (getRegistryUrl()) loadGuestbook(container);
 }
 
-function renderMessage(item, container, prepend = false) {
-  const card = document.createElement('div');
-  card.className = 'message-card';
-  card.innerHTML = `
-    <div class="message-card-header">
-      <span class="message-author">${escapeHTML(item.author)}</span>
-      <span class="message-date">${escapeHTML(item.date)}</span>
-    </div>
-    <p class="message-body">"${escapeHTML(item.message)}"</p>
-  `;
-
-  if (prepend && container.firstChild) {
-    container.insertBefore(card, container.firstChild);
-  } else {
-    container.appendChild(card);
+async function loadGuestbook(container) {
+  const status = document.getElementById('guestbook-status');
+  status.textContent = 'Carregando os recados...';
+  try {
+    const { recados } = await callRegistry();
+    recados.forEach(item => renderMessage(item, container));
+    status.textContent = 'O mural está esperando o primeiro recado. Que tal ser o seu? 🌺';
+    status.hidden = recados.length > 0;
+  } catch (err) {
+    status.textContent = 'Não foi possível carregar os recados agora. Tente de novo mais tarde.';
   }
 }
 
-function escapeHTML(str) {
-  const div = document.createElement('div');
-  div.innerText = str;
-  return div.innerHTML;
+function renderMessage(item, container) {
+  const element = (tag, className, text) => {
+    const el = document.createElement(tag);
+    el.className = className;
+    el.textContent = text;
+    return el;
+  };
+  const date = new Date(item.data);
+  const card = element('div', 'message-card', '');
+  const header = element('div', 'message-card-header', '');
+  header.append(
+    element('span', 'message-author', item.nome),
+    element('span', 'message-date', isNaN(date) ? '' : date.toLocaleDateString('pt-BR'))
+  );
+  card.append(header, element('p', 'message-body', `"${item.recado}"`));
+  container.appendChild(card);
 }
 
 /* ==========================================================================
@@ -523,13 +715,17 @@ function showToast(message) {
   if (!toast) {
     toast = document.createElement('div');
     toast.className = 'toast-notice';
+    toast.setAttribute('role', 'status');
     document.body.appendChild(toast);
   }
 
-  toast.innerHTML = `<span>${message}</span>`;
+  const span = document.createElement('span');
+  span.textContent = message;
+  toast.replaceChildren(span);
   toast.classList.add('show');
 
-  setTimeout(() => {
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => {
     toast.classList.remove('show');
   }, 3400);
 }
@@ -544,9 +740,12 @@ function initLookbookFilter() {
   if (!filterBtns.length || !lookCards.length) return;
 
   filterBtns.forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
     btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      filterBtns.forEach(b => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
 
       const filter = btn.getAttribute('data-filter');
 
@@ -566,7 +765,6 @@ function initLookbookModal() {
   const modal = document.getElementById('lookbook-modal');
   if (!modal) return;
 
-  const closeBtn = document.getElementById('lookbook-modal-close');
   const prevBtn = document.getElementById('lookbook-prev-btn');
   const nextBtn = document.getElementById('lookbook-next-btn');
 
@@ -602,7 +800,14 @@ function initLookbookModal() {
     const ele = card.getAttribute('data-ele');
     const ela = card.getAttribute('data-ela');
 
-    if (modalImg) modalImg.src = img;
+    if (modalImg) {
+      modalImg.onerror = () => {
+        modalImg.onerror = null;
+        modalImg.src = img;
+      };
+      modalImg.src = card.getAttribute('data-img-webp') || img;
+      modalImg.alt = `Look: ${title}`;
+    }
     if (modalBadge) modalBadge.innerText = badge;
     if (modalTitle) modalTitle.innerText = title;
     if (modalCounter) modalCounter.innerText = `Inspiração ${activeIndex + 1} de ${visibleCards.length}`;
@@ -611,24 +816,22 @@ function initLookbookModal() {
   };
 
   document.querySelectorAll('.lookbook-card').forEach((card) => {
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-haspopup', 'dialog');
+    card.setAttribute('aria-label', `Ampliar foto: ${card.getAttribute('data-title')}`);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        card.click();
+      }
+    });
     card.addEventListener('click', () => {
       updateVisibleCards();
       const idx = visibleCards.indexOf(card);
       showLook(idx >= 0 ? idx : 0);
-      modal.classList.add('active');
-      document.body.style.overflow = 'hidden';
+      openModal(modal);
     });
-  });
-
-  const closeModal = () => {
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-  };
-
-  if (closeBtn) closeBtn.addEventListener('click', closeModal);
-
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
   });
 
   if (prevBtn) {
@@ -647,7 +850,6 @@ function initLookbookModal() {
 
   document.addEventListener('keydown', (e) => {
     if (!modal.classList.contains('active')) return;
-    if (e.key === 'Escape') closeModal();
     if (e.key === 'ArrowLeft') showLook(activeIndex - 1);
     if (e.key === 'ArrowRight') showLook(activeIndex + 1);
   });

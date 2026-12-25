@@ -13,7 +13,9 @@
   <meta property="og:title" content="Maria Helena & Breno — Nosso Casamento">
   <meta property="og:description"
     content="Sejam bem-vindos ao site do nosso casamento! Confirme sua presença e celebre conosco esse momento especial.">
-  <meta property="og:image" content="assets/images/hero.jpg">
+  <meta property="og:image" content="https://brenosgto.github.io/assets/images/otimizadas/hero-social.jpg">
+
+  <meta property="og:url" content="https://brenosgto.github.io/">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,10 +25,12 @@
     rel="stylesheet">
 
   <!-- Estilos Personalizados (com controle de versão para atualização imediata) -->
-  <link rel="stylesheet" href="assets/css/style.css?v=2.4">
+  <link rel="stylesheet" href="assets/css/style.css?v=2.5">
+  <noscript><style>.reveal-up { opacity: 1; transform: none; }</style></noscript>
 </head>
 
 <body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
   <!-- Ornamentos Tropicais de Fundo (SVG) -->
   <div class="tropical-bg-ornament ornament-top-left" aria-hidden="true">
@@ -46,7 +50,7 @@
       </a>
 
       <nav>
-        <ul class="nav-links">
+        <ul class="nav-links" id="menu-principal">
           <li><a href="#inicio" class="nav-link active">Início</a></li>
           <li><a href="#historia" class="nav-link">Nossa História</a></li>
           <li><a href="#evento" class="nav-link">O Evento</a></li>
@@ -57,7 +61,8 @@
         </ul>
       </nav>
 
-      <button class="mobile-menu-toggle" aria-label="Abrir menu de navegação">
+      <button class="mobile-menu-toggle" type="button" aria-label="Abrir menu de navegação"
+        aria-expanded="false" aria-controls="menu-principal">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round">
           <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -67,6 +72,8 @@
       </button>
     </div>
   </header>
+
+  <main id="conteudo" tabindex="-1">
 
   <!-- ==========================================================================
        HERO SECTION (CAPA)
@@ -158,7 +165,11 @@
       <div class="hero-image-wrapper reveal-up">
         <div class="hero-floral-backdrop" aria-hidden="true"></div>
         <div class="hero-arch-frame">
-          <img src="assets/images/hero.jpg" alt="Maria Helena e Breno - Foto de Casamento" loading="eager">
+          <picture>
+            <source type="image/webp" sizes="(max-width: 992px) 350px, 430px"
+              srcset="assets/images/otimizadas/hero-400.webp 400w, assets/images/otimizadas/hero-768.webp 768w">
+            <img src="assets/images/hero.jpg" alt="Maria Helena e Breno - Foto de Casamento" loading="eager" width="768" height="1024" fetchpriority="high">
+          </picture>
         </div>
 
         <div class="hero-floating-badge badge-bottom-right">
@@ -357,7 +368,11 @@
       <!-- Showcase Panorâmico da Fazenda Brisa do Mar -->
       <div class="venue-panoramic-showcase reveal-up">
         <div class="venue-panoramic-img-wrap">
-          <img src="assets/images/venue-panoramic.jpg" alt="Aquarela panorâmica da Fazenda Brisa do Mar - Palhoça/SC" loading="lazy">
+          <picture>
+            <source type="image/webp" sizes="(max-width: 768px) 900px, (max-width: 1208px) 122vw, 1360px"
+              srcset="assets/images/otimizadas/venue-panoramic-640.webp 640w, assets/images/otimizadas/venue-panoramic-1100.webp 1100w, assets/images/otimizadas/venue-panoramic-1600.webp 1600w">
+            <img src="assets/images/venue-panoramic.jpg" alt="Aquarela panorâmica da Fazenda Brisa do Mar - Palhoça/SC" loading="lazy" width="1600" height="533" decoding="async">
+          </picture>
           <div class="venue-panoramic-overlay">
             <span class="venue-badge">Cenário dos Sonhos</span>
             <h3 class="venue-panoramic-title">Fazenda Brisa do Mar • Palhoça, SC</h3>
@@ -438,7 +453,7 @@
         </div>
 
         <!-- Botões de Filtro -->
-        <div class="lookbook-filters">
+        <div class="lookbook-filters" role="group" aria-label="Filtrar inspirações de looks">
           <button type="button" class="lookbook-filter-btn active" data-filter="all">✨ Todos os Looks (19)</button>
           <button type="button" class="lookbook-filter-btn" data-filter="longos">👗 Vestidos Longos de Festa</button>
           <button type="button" class="lookbook-filter-btn" data-filter="sunset">🌅 Sunset Chic & Alfaiataria</button>
@@ -451,12 +466,17 @@
           <!-- Look 1: Longo Azul Petróleo & Terno Clássico -->
           <div class="lookbook-card" data-category="longos formal"
             data-img="assets/images/look-06-longo-azul-petroleo-terno-classico.jpg"
+            data-img-webp="assets/images/otimizadas/look-06-longo-azul-petroleo-terno-classico-896.webp"
             data-badge="Passeio Completo"
             data-title="Longo Azul Petróleo & Terno Clássico"
             data-ele="Terno azul marinho de corte clássico italiano, camisa social branca, gravata prata de seda e sapatos sociais pretos de couro."
             data-ela="Vestido longo de festa em cetim azul petróleo com decote coração sutil, caimento fluido nobre, clutch prata e joias delicadas.">
             <div class="lookbook-img-wrap">
-              <img src="assets/images/look-06-longo-azul-petroleo-terno-classico.jpg" alt="Look 1: Breno de terno clássico e Maria Helena de vestido longo azul petróleo" loading="lazy">
+              <picture>
+                <source type="image/webp" sizes="(max-width: 768px) 85vw, (max-width: 1024px) 42vw, 245px"
+                  srcset="assets/images/otimizadas/look-06-longo-azul-petroleo-terno-classico-320.webp 320w, assets/images/otimizadas/look-06-longo-azul-petroleo-terno-classico-640.webp 640w, assets/images/otimizadas/look-06-longo-azul-petroleo-terno-classico-896.webp 896w">
+                <img src="assets/images/look-06-longo-azul-petroleo-terno-classico.jpg" alt="Look 1: Breno de terno clássico e Maria Helena de vestido longo azul petróleo" loading="lazy" width="896" height="1200" decoding="async">
+              </picture>
               <span class="lookbook-badge">Passeio Completo</span>
               <div class="lookbook-zoom-overlay">
                 <span class="lookbook-zoom-badge">🔍 Ampliar Foto</span>
@@ -474,12 +494,17 @@
           <!-- Look 2: Longo Terracota & Terno Cinza -->
           <div class="lookbook-card" data-category="longos formal"
             data-img="assets/images/look-07-longo-terracota-terno-cinza.jpg"
+            data-img-webp="assets/images/otimizadas/look-07-longo-terracota-terno-cinza-896.webp"
             data-badge="Passeio Completo"
             data-title="Longo Terracota & Terno Cinza"
             data-ele="Terno cinza clássico bem cortado, camisa social branca, gravata chumbo acetinada e sapatos sociais de couro marrom."
             data-ela="Vestido longo terracota de festa com decote ombro a ombro elegante, mangas fluidas românticas e caimento nobre.">
             <div class="lookbook-img-wrap">
-              <img src="assets/images/look-07-longo-terracota-terno-cinza.jpg" alt="Look 2: Breno de terno cinza e Maria Helena de vestido longo terracota" loading="lazy">
+              <picture>
+                <source type="image/webp" sizes="(max-width: 768px) 85vw, (max-width: 1024px) 42vw, 245px"
+                  srcset="assets/images/otimizadas/look-07-longo-terracota-terno-cinza-320.webp 320w, assets/images/otimizadas/look-07-longo-terracota-terno-cinza-640.webp 640w, assets/images/otimizadas/look-07-longo-terracota-terno-cinza-896.webp 896w">
+                <img src="assets/images/look-07-longo-terracota-terno-cinza.jpg" alt="Look 2: Breno de terno cinza e Maria Helena de vestido longo terracota" loading="lazy" width="896" height="1200" decoding="async">
+              </picture>
               <span class="lookbook-badge">Passeio Completo</span>
               <div class="lookbook-zoom-overlay">
                 <span class="lookbook-zoom-badge">🔍 Ampliar Foto</span>
@@ -497,12 +522,17 @@
           <!-- Look 3: Longo Fúcsia & Terno Grafite -->
           <div class="lookbook-card" data-category="longos formal"
             data-img="assets/images/look-08-longo-fucsia-terno-grafite.jpg"
+            data-img-webp="assets/images/otimizadas/look-08-longo-fucsia-terno-grafite-896.webp"
             data-badge="Alta Elegância"
             data-title="Longo Fúcsia & Terno Grafite"
             data-ele="Terno grafite de alfaiataria fina, camisa social branca de algodão nobre, lenço de bolso de seda e sapatos sociais de couro preto."
             data-ela="Vestido longo fúcsia/magenta em crepe nobre com caimento sereia suave, decote reto elegante e joias finas.">
             <div class="lookbook-img-wrap">
-              <img src="assets/images/look-08-longo-fucsia-terno-grafite.jpg" alt="Look 3: Breno de terno grafite e Maria Helena de vestido longo fúcsia" loading="lazy">
+              <picture>
+                <source type="image/webp" sizes="(max-width: 768px) 85vw, (max-width: 1024px) 42vw, 245px"
+                  srcset="assets/images/otimizadas/look-08-longo-fucsia-terno-grafite-320.webp 320w, assets/images/otimizadas/look-08-longo-fucsia-terno-grafite-640.webp 640w, assets/images/otimizadas/look-08-longo-fucsia-terno-grafite-896.webp 896w">
+                <img src="assets/images/look-08-longo-fucsia-terno-grafite.jpg" alt="Look 3: Breno de terno grafite e Maria Helena de vestido longo fúcsia" loading="lazy" width="896" height="1200" decoding="async">
+              </picture>
               <span class="lookbook-badge">Alta Elegância</span>
               <div class="lookbook-zoom-overlay">
                 <span class="lookbook-zoom-badge">🔍 Ampliar Foto</span>
@@ -520,12 +550,17 @@
           <!-- Look 4: Longo Marsala & Terno Verde Oliva -->
           <div class="lookbook-card" data-category="longos formal"
             data-img="assets/images/look-09-longo-marsala-terno-verde-oliva.jpg"
+            data-img-webp="assets/images/otimizadas/look-09-longo-marsala-terno-verde-oliva-896.webp"
             data-badge="Passeio Completo"
             data-title="Longo Marsala & Terno Verde Oliva"
             data-ele="Terno moderno verde oliva escuro de alfaiataria, camisa social branca bem alinhada e sapatos oxford marrom conhaque."
             data-ela="Vestido longo marsala/vinho em mousseline fluida de festa com mangas esvoaçantes e decote V discreto.">
             <div class="lookbook-img-wrap">
-              <img src="assets/images/look-09-longo-marsala-terno-verde-oliva.jpg" alt="Look 4: Breno de terno verde oliva e Maria Helena de vestido longo marsala" loading="lazy">
+              <picture>
+                <source type="image/webp" sizes="(max-width: 768px) 85vw, (max-width: 1024px) 42vw, 245px"
+                  srcset="assets/images/otimizadas/look-09-longo-marsala-terno-verde-oliva-320.webp 320w, assets/images/otimizadas/look-09-longo-marsala-terno-verde-oliva-640.webp 640w, assets/images/otimizadas/look-09-longo-marsala-terno-verde-oliva-896.webp 896w">
+                <img src="assets/images/look-09-longo-marsala-terno-verde-oliva.jpg" alt="Look 4: Breno de terno verde oliva e Maria Helena de vestido longo marsala" loading="lazy" width="896" height="1200" decoding="async">
+              </picture>
               <span class="lookbook-badge">Passeio Completo</span>
               <div class="lookbook-zoom-overlay">
                 <span class="lookbook-zoom-badge">🔍 Ampliar Foto</span>
@@ -543,12 +578,17 @@
           <!-- Look 5: Longo Plissado Amarelo & Terno Areia -->
           <div class="lookbook-card" data-category="longos sunset"
             data-img="assets/images/look-11-longo-plissado-amarelo-terno-areia.jpg"
+            data-img-webp="assets/images/otimizadas/look-11-longo-plissado-amarelo-terno-areia-896.webp"
             data-badge="Sunset Chic"
             data-title="Longo Plissado Amarelo & Terno Areia"
             data-ele="Terno areia de alfaiataria contemporânea usado com colarinho aberto (sem gravata), lenço de bolso de linho e mocassim de couro marrom."
             data-ela="Vestido longo plissado de festa amarelo mostarda sofisticado com decote halter drapeado elegante e brincos dourados.">
             <div class="lookbook-img-wrap">
-              <img src="assets/images/look-11-longo-plissado-amarelo-terno-areia.jpg" alt="Look 5: Breno de terno areia sem gravata e Maria Helena de longo plissado amarelo" loading="lazy">
+              <picture>
+                <source type="image/webp" sizes="(max-width: 768px) 85vw, (max-width: 1024px) 42vw, 245px"
+                  srcset="assets/images/otimizadas/look-11-longo-plissado-amarelo-terno-areia-320.webp 320w, assets/images/otimizadas/look-11-longo-plissado-amarelo-terno-areia-640.webp 640w, assets/images/otimizadas/look-11-longo-plissado-amarelo-terno-areia-896.webp 896w">
+                <img src="assets/images/look-11-longo-plissado-amarelo-terno-areia.jpg" alt="Look 5: Breno de terno areia sem gravata e Maria Helena de longo plissado amarelo" loading="lazy" width="896" height="1200" decoding="async">
+              </picture>
               <span class="lookbook-badge">Sunset Chic</span>
               <div class="lookbook-zoom-overlay">
                 <span class="lookbook-zoom-badge">🔍 Ampliar Foto</span>
@@ -566,12 +606,17 @@
           <!-- Look 6: Longo Floral Artístico & Terno Marinho -->
           <div class="lookbook-card" data-category="longos sunset"
             data-img="assets/images/look-12-longo-estampado-festa-terno-marinho.jpg"
+            data-img-webp="assets/images/otimizadas/look-12-longo-estampado-festa-terno-marinho-896.webp"
             data-badge="Sunset Chic"
             data-title="Longo Floral Artístico & Terno Marinho"
             data-ele="Terno azul marinho moderno sem gravata, camisa social clara de corte impecável e sapato social de couro."
             data-ela="Vestido longo fluido de festa com estampa floral artística refinada sobre fundo azul petróleo e clutch de festa.">
             <div class="lookbook-img-wrap">
-              <img src="assets/images/look-12-longo-estampado-festa-terno-marinho.jpg" alt="Look 6: Breno de terno marinho e Maria Helena de vestido floral artístico de festa" loading="lazy">
+              <picture>
+                <source type="image/webp" sizes="(max-width: 768px) 85vw, (max-width: 1024px) 42vw, 245px"
+                  srcset="assets/images/otimizadas/look-12-longo-estampado-festa-terno-marinho-320.webp 320w, assets/images/otimizadas/look-12-longo-estampado-festa-terno-marinho-640.webp 640w, assets/images/otimizadas/look-12-longo-estampado-festa-terno-marinho-896.webp 896w">
+                <img src="assets/images/look-12-longo-estampado-festa-terno-marinho.jpg" alt="Look 6: Breno de terno marinho e Maria Helena de vestido floral artístico de festa" loading="lazy" width="896" height="1200" decoding="async">
+              </picture>
               <span class="lookbook-badge">Sunset Chic</span>
               <div class="lookbook-zoom-overlay">
                 <span class="lookbook-zoom-badge">🔍 Ampliar Foto</span>
@@ -589,12 +634,17 @@
           <!-- Look 7: Longo Lavanda Crepe & Terno Cinza Claro -->
           <div class="lookbook-card" data-category="longos sunset"
             data-img="assets/images/look-13-longo-lavanda-terno-cinza-claro.jpg"
+            data-img-webp="assets/images/otimizadas/look-13-longo-lavanda-terno-cinza-claro-896.webp"
             data-badge="Sunset Chic"
             data-title="Longo Lavanda & Terno Cinza Claro"
             data-ele="Terno cinza claro de corte slim contemporâneo, camisa social azul clara e sapatos de couro marrom conhaque."
             data-ela="Vestido longo lavanda/lilás suave de crepe fluido com decote degagê romântico, pulseira delicada e salto bloco.">
             <div class="lookbook-img-wrap">
-              <img src="assets/images/look-13-longo-lavanda-terno-cinza-claro.jpg" alt="Look 7: Breno de terno cinza claro e Maria Helena de vestido longo lavanda" loading="lazy">
+              <picture>
+                <source type="image/webp" sizes="(max-width: 768px) 85vw, (max-width: 1024px) 42vw, 245px"
+                  srcset="assets/images/otimizadas/look-13-longo-lavanda-terno-cinza-claro-320.webp 320w, assets/images/otimizadas/look-13-longo-lavanda-terno-cinza-claro-640.webp 640w, assets/images/otimizadas/look-13-longo-lavanda-terno-cinza-claro-896.webp 896w">
+                <img src="assets/images/look-13-longo-lavanda-terno-cinza-claro.jpg" alt="Look 7: Breno de terno cinza claro e Maria Helena de vestido longo lavanda" loading="lazy" width="896" height="1200" decoding="async">
+              </picture>
               <span class="lookbook-badge">Sunset Chic</span>
               <div class="lookbook-zoom-overlay">
                 <span class="lookbook-zoom-badge">🔍 Ampliar Foto</span>
@@ -612,12 +662,17 @@
           <!-- Look 8: Longo Coral Vivo & Terno Chumbo -->
           <div class="lookbook-card" data-category="longos sunset"
             data-img="assets/images/look-14-longo-coral-vivo-terno-chumbo.jpg"
+            data-img-webp="assets/images/otimizadas/look-14-longo-coral-vivo-terno-chumbo-896.webp"
             data-badge="Sunset Chic"
             data-title="Longo Coral Vivo & Terno Chumbo"
             data-ele="Terno cinza chumbo moderno de alfaiataria usado com colarinho aberto, lenço de bolso combinando e sapatos de couro."
             data-ela="Vestido longo coral queimado de festa com recorte assimétrico sofisticado de um ombro só e tecido encorpado nobre.">
             <div class="lookbook-img-wrap">
-              <img src="assets/images/look-14-longo-coral-vivo-terno-chumbo.jpg" alt="Look 8: Breno de terno chumbo e Maria Helena de vestido longo coral de um ombro só" loading="lazy">
+              <picture>
+                <source type="image/webp" sizes="(max-width: 768px) 85vw, (max-width: 1024px) 42vw, 245px"
+                  srcset="assets/images/otimizadas/look-14-longo-coral-vivo-terno-chumbo-320.webp 320w, assets/images/otimizadas/look-14-longo-coral-vivo-terno-chumbo-640.webp 640w, assets/images/otimizadas/look-14-longo-coral-vivo-terno-chumbo-896.webp 896w">
+                <img src="assets/images/look-14-longo-coral-vivo-terno-chumbo.jpg" alt="Look 8: Breno de terno chumbo e Maria Helena de vestido longo coral de um ombro só" loading="lazy" width="896" height="1200" decoding="async">
+              </picture>
               <span class="lookbook-badge">Sunset Chic</span>
               <div class="lookbook-zoom-overlay">
                 <span class="lookbook-zoom-badge">🔍 Ampliar Foto</span>
@@ -635,12 +690,17 @@
           <!-- Look 9: Longo Esmeralda Fluido & Terno Linho -->
           <div class="lookbook-card" data-category="longos sunset"
             data-img="assets/images/look-15-longo-verde-esmeralda-fluido-terno-linho.jpg"
+            data-img-webp="assets/images/otimizadas/look-15-longo-verde-esmeralda-fluido-terno-linho-896.webp"
             data-badge="Sunset Chic"
             data-title="Longo Esmeralda Fluido & Terno Linho"
             data-ele="Terno leve de linho cáqui/bege de alfaiataria refinada para casamento ao ar livre, camisa branca e mocassim de couro."
             data-ela="Vestido longo verde esmeralda fluido em seda/mousseline com decote V discreto, mangas delicadas e salto bloco.">
             <div class="lookbook-img-wrap">
-              <img src="assets/images/look-15-longo-verde-esmeralda-fluido-terno-linho.jpg" alt="Look 9: Breno de terno de linho bege e Maria Helena de vestido longo verde esmeralda fluido" loading="lazy">
+              <picture>
+                <source type="image/webp" sizes="(max-width: 768px) 85vw, (max-width: 1024px) 42vw, 245px"
+                  srcset="assets/images/otimizadas/look-15-longo-verde-esmeralda-fluido-terno-linho-320.webp 320w, assets/images/otimizadas/look-15-longo-verde-esmeralda-fluido-terno-linho-640.webp 640w, assets/images/otimizadas/look-15-longo-verde-esmeralda-fluido-terno-linho-896.webp 896w">
+                <img src="assets/images/look-15-longo-verde-esmeralda-fluido-terno-linho.jpg" alt="Look 9: Breno de terno de linho bege e Maria Helena de vestido longo verde esmeralda fluido" loading="lazy" width="896" height="1200" decoding="async">
+              </picture>
               <span class="lookbook-badge">Sunset Chic</span>
               <div class="lookbook-zoom-overlay">
                 <span class="lookbook-zoom-badge">🔍 Ampliar Foto</span>
@@ -658,12 +718,17 @@
           <!-- Look 10: Longo Terracota & Blazer de Linho -->
           <div class="lookbook-card" data-category="longos blazer"
             data-img="assets/images/look-convidado-3-blazer.jpg"
+            data-img-webp="assets/images/otimizadas/look-convidado-3-blazer-896.webp"
             data-badge="Blazer & Linho"
             data-title="Longo Terracota & Blazer de Linho"
             data-ele="Blazer de linho areia sobre camisa social branca bem passada, calça de alfaiataria e mocassim confortável."
             data-ela="Vestido longo fluido terracota com mangas delicadas, caimento romântico impecável e salto bloco.">
             <div class="lookbook-img-wrap">
-              <img src="assets/images/look-convidado-3-blazer.jpg" alt="Look 10: Breno de blazer de linho areia e Maria Helena de vestido longo terracota" loading="lazy">
+              <picture>
+                <source type="image/webp" sizes="(max-width: 768px) 85vw, (max-width: 1024px) 42vw, 245px"
+                  srcset="assets/images/otimizadas/look-convidado-3-blazer-320.webp 320w, assets/images/otimizadas/look-convidado-3-blazer-640.webp 640w, assets/images/otimizadas/look-convidado-3-blazer-896.webp 896w">
+                <img src="assets/images/look-convidado-3-blazer.jpg" alt="Look 10: Breno de blazer de linho areia e Maria Helena de vestido longo terracota" loading="lazy" width="896" height="1200" decoding="async">
+              </picture>
               <span class="lookbook-badge">Blazer & Linho</span>
               <div class="lookbook-zoom-overlay">
                 <span class="lookbook-zoom-badge">🔍 Ampliar Foto</span>
@@ -681,12 +746,17 @@
           <!-- Look 11: Midi Azul Cobalto & Blazer de Linho -->
           <div class="lookbook-card" data-category="blazer"
             data-img="assets/images/look-10-midi-festa-azul-cobalto-blazer.jpg"
+            data-img-webp="assets/images/otimizadas/look-10-midi-festa-azul-cobalto-blazer-896.webp"
             data-badge="Blazer & Linho"
             data-title="Midi Azul Cobalto & Blazer de Linho"
             data-ele="Blazer de linho areia sobre camisa social branca bem alinhada, calça de alfaiataria azul marinho e mocassim de couro."
             data-ela="Vestido midi de festa azul cobalto em cetim encorpado, decote quadrado clássico sofisticado, salto bloco e clutch refinada.">
             <div class="lookbook-img-wrap">
-              <img src="assets/images/look-10-midi-festa-azul-cobalto-blazer.jpg" alt="Look 11: Breno de blazer e Maria Helena de vestido midi azul cobalto" loading="lazy">
+              <picture>
+                <source type="image/webp" sizes="(max-width: 768px) 85vw, (max-width: 1024px) 42vw, 245px"
+                  srcset="assets/images/otimizadas/look-10-midi-festa-azul-cobalto-blazer-320.webp 320w, assets/images/otimizadas/look-10-midi-festa-azul-cobalto-blazer-640.webp 640w, assets/images/otimizadas/look-10-midi-festa-azul-cobalto-blazer-896.webp 896w">
+                <img src="assets/images/look-10-midi-festa-azul-cobalto-blazer.jpg" alt="Look 11: Breno de blazer e Maria Helena de vestido midi azul cobalto" loading="lazy" width="896" height="1200" decoding="async">
+              </picture>
               <span class="lookbook-badge">Blazer & Linho</span>
               <div class="lookbook-zoom-overlay">
                 <span class="lookbook-zoom-badge">🔍 Ampliar Foto</span>
@@ -704,12 +774,17 @@
           <!-- Look 12: Midi Esmeralda & Terno Marinho -->
           <div class="lookbook-card" data-category="formal"
             data-img="assets/images/look-convidado-1-terno.jpg"
+            data-img-webp="assets/images/otimizadas/look-convidado-1-terno-896.webp"
             data-badge="Passeio Completo"
             data-title="Midi Esmeralda & Terno Marinho"
             data-ele="Terno azul marinho de corte moderno, camisa social branca impecável e sapatos sociais de couro preto."
             data-ela="Vestido midi verde esmeralda refinado em crepe de festa, decote discreto elegante e salto bloco confortável.">
             <div class="lookbook-img-wrap">
-              <img src="assets/images/look-convidado-1-terno.jpg" alt="Look 12: Breno de terno azul marinho e Maria Helena de vestido midi verde esmeralda" loading="lazy">
+              <picture>
+                <source type="image/webp" sizes="(max-width: 768px) 85vw, (max-width: 1024px) 42vw, 245px"
+                  srcset="assets/images/otimizadas/look-convidado-1-terno-320.webp 320w, assets/images/otimizadas/look-convidado-1-terno-640.webp 640w, assets/images/otimizadas/look-convidado-1-terno-896.webp 896w">
+                <img src="assets/images/look-convidado-1-terno.jpg" alt="Look 12: Breno de terno azul marinho e Maria Helena de vestido midi verde esmeralda" loading="lazy" width="896" height="1200" decoding="async">
+              </picture>
               <span class="lookbook-badge">Passeio Completo</span>
               <div class="lookbook-zoom-overlay">
                 <span class="lookbook-zoom-badge">🔍 Ampliar Foto</span>
@@ -727,12 +802,17 @@
           <!-- Look 13: Longo Rosa Seco & Chino com Tênis Branco -->
           <div class="lookbook-card" data-category="longos tenis"
             data-img="assets/images/look-02-longo-rosa-seco-tenis-branco.jpg"
+            data-img-webp="assets/images/otimizadas/look-02-longo-rosa-seco-tenis-branco-896.webp"
             data-badge="Esporte Fino & Tênis"
             data-title="Longo Rosa Seco & Tênis Branco"
             data-ele="Camisa social azul clara com mangas dobradas no antebraço, calça chino cáqui impecável, cinto de couro marrom e tênis casual branco minimalista de couro limpo."
             data-ela="Vestido longo fluido de festa rosa seco em crepe de seda com decote V sutil, mangas esvoaçantes e caimento romântico para gramado.">
             <div class="lookbook-img-wrap">
-              <img src="assets/images/look-02-longo-rosa-seco-tenis-branco.jpg" alt="Look 13: Breno de camisa social azul clara e tênis branco casual, Maria Helena de vestido longo rosa seco de festa" loading="lazy">
+              <picture>
+                <source type="image/webp" sizes="(max-width: 768px) 85vw, (max-width: 1024px) 42vw, 245px"
+                  srcset="assets/images/otimizadas/look-02-longo-rosa-seco-tenis-branco-320.webp 320w, assets/images/otimizadas/look-02-longo-rosa-seco-tenis-branco-640.webp 640w, assets/images/otimizadas/look-02-longo-rosa-seco-tenis-branco-896.webp 896w">
+                <img src="assets/images/look-02-longo-rosa-seco-tenis-branco.jpg" alt="Look 13: Breno de camisa social azul clara e tênis branco casual, Maria Helena de vestido longo rosa seco de festa" loading="lazy" width="896" height="1200" decoding="async">
+              </picture>
               <span class="lookbook-badge">Esporte Fino & Tênis</span>
               <div class="lookbook-zoom-overlay">
                 <span class="lookbook-zoom-badge">🔍 Ampliar Foto</span>
@@ -750,12 +830,17 @@
           <!-- Look 14: Longo Azul Sereno & Tênis Branco -->
           <div class="lookbook-card" data-category="longos tenis"
             data-img="assets/images/look-16-longo-azul-sereno-tenis-branco.jpg"
+            data-img-webp="assets/images/otimizadas/look-16-longo-azul-sereno-tenis-branco-896.webp"
             data-badge="Esporte Fino & Tênis"
             data-title="Longo Azul Sereno & Tênis Branco"
             data-ele="Camisa social azul marinho de manga longa dobrada com elegância, calça chino bege clara bem alinhada, cinto de couro e tênis casual branco minimalista de couro."
             data-ela="Vestido longo fluido de festa azul sereno em chiffon com mangas borboleta e decote discreto super elegante.">
             <div class="lookbook-img-wrap">
-              <img src="assets/images/look-16-longo-azul-sereno-tenis-branco.jpg" alt="Look 14: Breno de camisa marinho e tênis branco, Maria Helena de vestido longo azul sereno" loading="lazy">
+              <picture>
+                <source type="image/webp" sizes="(max-width: 768px) 85vw, (max-width: 1024px) 42vw, 245px"
+                  srcset="assets/images/otimizadas/look-16-longo-azul-sereno-tenis-branco-320.webp 320w, assets/images/otimizadas/look-16-longo-azul-sereno-tenis-branco-640.webp 640w, assets/images/otimizadas/look-16-longo-azul-sereno-tenis-branco-896.webp 896w">
+                <img src="assets/images/look-16-longo-azul-sereno-tenis-branco.jpg" alt="Look 14: Breno de camisa marinho e tênis branco, Maria Helena de vestido longo azul sereno" loading="lazy" width="896" height="1200" decoding="async">
+              </picture>
               <span class="lookbook-badge">Esporte Fino & Tênis</span>
               <div class="lookbook-zoom-overlay">
                 <span class="lookbook-zoom-badge">🔍 Ampliar Foto</span>
@@ -773,12 +858,17 @@
           <!-- Look 15: Midi Verde Oliva & Tênis Branco -->
           <div class="lookbook-card" data-category="tenis"
             data-img="assets/images/look-17-midi-festa-verde-oliva-tenis-branco.jpg"
+            data-img-webp="assets/images/otimizadas/look-17-midi-festa-verde-oliva-tenis-branco-896.webp"
             data-badge="Esporte Fino & Tênis"
             data-title="Midi Verde Oliva & Tênis Branco"
             data-ele="Camisa social branca de algodão nobre bem passada, calça de sarja areia alinhada e tênis branco casual minimalista de couro."
             data-ela="Vestido midi de festa verde oliva em cetim fluido com caimento sofisticado e decote quadrado clássico.">
             <div class="lookbook-img-wrap">
-              <img src="assets/images/look-17-midi-festa-verde-oliva-tenis-branco.jpg" alt="Look 15: Breno de camisa branca e tênis branco, Maria Helena de vestido midi verde oliva" loading="lazy">
+              <picture>
+                <source type="image/webp" sizes="(max-width: 768px) 85vw, (max-width: 1024px) 42vw, 245px"
+                  srcset="assets/images/otimizadas/look-17-midi-festa-verde-oliva-tenis-branco-320.webp 320w, assets/images/otimizadas/look-17-midi-festa-verde-oliva-tenis-branco-640.webp 640w, assets/images/otimizadas/look-17-midi-festa-verde-oliva-tenis-branco-896.webp 896w">
+                <img src="assets/images/look-17-midi-festa-verde-oliva-tenis-branco.jpg" alt="Look 15: Breno de camisa branca e tênis branco, Maria Helena de vestido midi verde oliva" loading="lazy" width="896" height="1200" decoding="async">
+              </picture>
               <span class="lookbook-badge">Esporte Fino & Tênis</span>
               <div class="lookbook-zoom-overlay">
                 <span class="lookbook-zoom-badge">🔍 Ampliar Foto</span>
@@ -796,12 +886,17 @@
           <!-- Look 16: Longo Marsala em Camadas & Tênis Branco -->
           <div class="lookbook-card" data-category="longos tenis"
             data-img="assets/images/look-18-longo-festa-marsala-tenis-branco.jpg"
+            data-img-webp="assets/images/otimizadas/look-18-longo-festa-marsala-tenis-branco-896.webp"
             data-badge="Esporte Fino & Tênis"
             data-title="Longo Marsala & Tênis Branco"
             data-ele="Camisa social branca de manga longa dobrada, calça chino cáqui impecável e tênis casual branco minimalista de couro limpo."
             data-ela="Vestido longo fluido de festa marsala em camadas suaves, decote elegante, clutch dourada de festa e salto bloco.">
             <div class="lookbook-img-wrap">
-              <img src="assets/images/look-18-longo-festa-marsala-tenis-branco.jpg" alt="Look 16: Breno de camisa branca e tênis branco, Maria Helena de vestido longo marsala em camadas" loading="lazy">
+              <picture>
+                <source type="image/webp" sizes="(max-width: 768px) 85vw, (max-width: 1024px) 42vw, 245px"
+                  srcset="assets/images/otimizadas/look-18-longo-festa-marsala-tenis-branco-320.webp 320w, assets/images/otimizadas/look-18-longo-festa-marsala-tenis-branco-640.webp 640w, assets/images/otimizadas/look-18-longo-festa-marsala-tenis-branco-896.webp 896w">
+                <img src="assets/images/look-18-longo-festa-marsala-tenis-branco.jpg" alt="Look 16: Breno de camisa branca e tênis branco, Maria Helena de vestido longo marsala em camadas" loading="lazy" width="896" height="1200" decoding="async">
+              </picture>
               <span class="lookbook-badge">Esporte Fino & Tênis</span>
               <div class="lookbook-zoom-overlay">
                 <span class="lookbook-zoom-badge">🔍 Ampliar Foto</span>
@@ -819,12 +914,17 @@
           <!-- Look 17: Macacão Alfaiataria & Tênis Branco -->
           <div class="lookbook-card" data-category="tenis"
             data-img="assets/images/look-19-macacao-alfaiataria-festa-tenis-branco.jpg"
+            data-img-webp="assets/images/otimizadas/look-19-macacao-alfaiataria-festa-tenis-branco-896.webp"
             data-badge="Esporte Fino & Tênis"
             data-title="Macacão Alfaiataria & Tênis Branco"
             data-ele="Camisa social verde musgo manga longa, calça de alfaiataria cinza claro e tênis branco casual minimalista de couro liso."
             data-ela="Macacão de festa (jumpsuit) em alfaiataria fúcsia com decote comportado em V, faixa na cintura e sandália elegante de festa.">
             <div class="lookbook-img-wrap">
-              <img src="assets/images/look-19-macacao-alfaiataria-festa-tenis-branco.jpg" alt="Look 17: Breno de camisa verde musgo e tênis branco, Maria Helena de macacão fúcsia de alfaiataria" loading="lazy">
+              <picture>
+                <source type="image/webp" sizes="(max-width: 768px) 85vw, (max-width: 1024px) 42vw, 245px"
+                  srcset="assets/images/otimizadas/look-19-macacao-alfaiataria-festa-tenis-branco-320.webp 320w, assets/images/otimizadas/look-19-macacao-alfaiataria-festa-tenis-branco-640.webp 640w, assets/images/otimizadas/look-19-macacao-alfaiataria-festa-tenis-branco-896.webp 896w">
+                <img src="assets/images/look-19-macacao-alfaiataria-festa-tenis-branco.jpg" alt="Look 17: Breno de camisa verde musgo e tênis branco, Maria Helena de macacão fúcsia de alfaiataria" loading="lazy" width="896" height="1200" decoding="async">
+              </picture>
               <span class="lookbook-badge">Esporte Fino & Tênis</span>
               <div class="lookbook-zoom-overlay">
                 <span class="lookbook-zoom-badge">🔍 Ampliar Foto</span>
@@ -842,12 +942,17 @@
           <!-- Look 18: Longo Magenta Halter & Tênis Branco -->
           <div class="lookbook-card" data-category="longos tenis"
             data-img="assets/images/look-20-longo-festa-magenta-tenis-branco.jpg"
+            data-img-webp="assets/images/otimizadas/look-20-longo-festa-magenta-tenis-branco-896.webp"
             data-badge="Esporte Fino & Tênis"
             data-title="Longo Magenta & Tênis Branco"
             data-ele="Camisa social azul clara bem passada, calça chino bege alfaiatada com cinto de couro marrom e tênis casual branco minimalista de couro."
             data-ela="Vestido longo fluido de festa magenta vibrante com decote halter drapeado elegante e clutch dourada de festa.">
             <div class="lookbook-img-wrap">
-              <img src="assets/images/look-20-longo-festa-magenta-tenis-branco.jpg" alt="Look 18: Breno de camisa azul clara e tênis branco, Maria Helena de longo magenta halter" loading="lazy">
+              <picture>
+                <source type="image/webp" sizes="(max-width: 768px) 85vw, (max-width: 1024px) 42vw, 245px"
+                  srcset="assets/images/otimizadas/look-20-longo-festa-magenta-tenis-branco-320.webp 320w, assets/images/otimizadas/look-20-longo-festa-magenta-tenis-branco-640.webp 640w, assets/images/otimizadas/look-20-longo-festa-magenta-tenis-branco-896.webp 896w">
+                <img src="assets/images/look-20-longo-festa-magenta-tenis-branco.jpg" alt="Look 18: Breno de camisa azul clara e tênis branco, Maria Helena de longo magenta halter" loading="lazy" width="896" height="1200" decoding="async">
+              </picture>
               <span class="lookbook-badge">Esporte Fino & Tênis</span>
               <div class="lookbook-zoom-overlay">
                 <span class="lookbook-zoom-badge">🔍 Ampliar Foto</span>
@@ -865,12 +970,17 @@
           <!-- Look 19: Midi Fúcsia & Camisa Oliva -->
           <div class="lookbook-card" data-category="tenis"
             data-img="assets/images/look-convidado-4-casual-chique.jpg"
+            data-img-webp="assets/images/otimizadas/look-convidado-4-casual-chique-896.webp"
             data-badge="Esporte Fino & Tênis"
             data-title="Midi Fúcsia & Camisa Social Oliva"
             data-ele="Camisa social verde oliva manga longa bem passada, calça de sarja alinhada bege e tênis branco casual de couro limpo."
             data-ela="Vestido midi evasê fúcsia vibrante com decote discreto e corte impecável de festa.">
             <div class="lookbook-img-wrap">
-              <img src="assets/images/look-convidado-4-casual-chique.jpg" alt="Look 19: Breno de camisa oliva e tênis branco, Maria Helena de vestido midi fúcsia" loading="lazy">
+              <picture>
+                <source type="image/webp" sizes="(max-width: 768px) 85vw, (max-width: 1024px) 42vw, 245px"
+                  srcset="assets/images/otimizadas/look-convidado-4-casual-chique-320.webp 320w, assets/images/otimizadas/look-convidado-4-casual-chique-640.webp 640w, assets/images/otimizadas/look-convidado-4-casual-chique-896.webp 896w">
+                <img src="assets/images/look-convidado-4-casual-chique.jpg" alt="Look 19: Breno de camisa oliva e tênis branco, Maria Helena de vestido midi fúcsia" loading="lazy" width="896" height="1200" decoding="async">
+              </picture>
               <span class="lookbook-badge">Esporte Fino & Tênis</span>
               <div class="lookbook-zoom-overlay">
                 <span class="lookbook-zoom-badge">🔍 Ampliar Foto</span>
@@ -919,7 +1029,11 @@
           </div>
 
           <div class="palette-moodboard-preview">
-            <img src="assets/images/moodboard-sunset.jpg" alt="Moodboard oficial de inspiração do casamento no Pinterest" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 768px) 85vw, 420px"
+                srcset="assets/images/otimizadas/moodboard-sunset-480.webp 480w, assets/images/otimizadas/moodboard-sunset-740.webp 740w">
+              <img src="assets/images/moodboard-sunset.jpg" alt="Moodboard oficial de inspiração do casamento no Pinterest" loading="lazy" width="740" height="1600" decoding="async">
+            </picture>
           </div>
         </div>
 
@@ -957,7 +1071,7 @@
       </div>
 
       <!-- Filtros da Lista de Presentes -->
-      <div class="gift-filters reveal-up" role="tablist" aria-label="Filtrar categoria de presentes">
+      <div class="gift-filters reveal-up" role="group" aria-label="Filtrar categoria de presentes">
         <button type="button" class="gift-filter-btn active" data-filter="all">✨ Todos os Presentes</button>
         <button type="button" class="gift-filter-btn" data-filter="fun">😂 Diversão & Zoeira</button>
         <button type="button" class="gift-filter-btn" data-filter="home">🏡 Casa & Conforto</button>
@@ -971,7 +1085,11 @@
         <div class="gift-card reveal-up" data-category="fun" data-price="55.00">
           <span class="gift-category-tag tag-fun">Diversão</span>
           <div class="gift-thumb-wrap">
-            <img src="assets/images/gift-rolo-macarrao.jpg" alt="Rolo de macarrão de alta precisão" class="gift-thumb-img" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="86px"
+                srcset="assets/images/otimizadas/gift-rolo-macarrao-192.webp 192w, assets/images/otimizadas/gift-rolo-macarrao-288.webp 288w">
+              <img src="assets/images/gift-rolo-macarrao.jpg" alt="Rolo de macarrão de alta precisão" class="gift-thumb-img" loading="lazy" width="1024" height="1024" decoding="async">
+            </picture>
           </div>
           <h3 class="gift-title">Rolo de Macarrão de Alumínio</h3>
           <p class="gift-desc">Item de altíssima precisão para a Maria Helena manter o Breno na linha caso ele esqueça a
@@ -1028,7 +1146,11 @@
         <div class="gift-card reveal-up" data-category="honeymoon" data-price="220.00">
           <span class="gift-category-tag tag-honeymoon">Lua de Mel</span>
           <div class="gift-thumb-wrap">
-            <img src="assets/images/gift-jantar-romantico.jpg" alt="Jantar Romântico ao Pôr do Sol" class="gift-thumb-img" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="86px"
+                srcset="assets/images/otimizadas/gift-jantar-romantico-192.webp 192w, assets/images/otimizadas/gift-jantar-romantico-288.webp 288w">
+              <img src="assets/images/gift-jantar-romantico.jpg" alt="Jantar Romântico ao Pôr do Sol" class="gift-thumb-img" loading="lazy" width="1024" height="1024" decoding="async">
+            </picture>
           </div>
           <h3 class="gift-title">Jantar Romântico ao Pôr do Sol</h3>
           <p class="gift-desc">Um brinde especial à beira-mar com bons pratos e um ótimo vinho no nosso primeiro jantar
@@ -1041,7 +1163,11 @@
         <div class="gift-card reveal-up" data-category="home" data-price="280.00">
           <span class="gift-category-tag tag-home">Nosso Lar</span>
           <div class="gift-thumb-wrap">
-            <img src="assets/images/gift-cafeteira-espresso.jpg" alt="Cafeteira & Cantinho do Café" class="gift-thumb-img" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="86px"
+                srcset="assets/images/otimizadas/gift-cafeteira-espresso-192.webp 192w, assets/images/otimizadas/gift-cafeteira-espresso-288.webp 288w">
+              <img src="assets/images/gift-cafeteira-espresso.jpg" alt="Cafeteira & Cantinho do Café" class="gift-thumb-img" loading="lazy" width="1024" height="1024" decoding="async">
+            </picture>
           </div>
           <h3 class="gift-title">Cafeteira & Cantinho do Café</h3>
           <p class="gift-desc">Para começarmos todas as manhãs com cheirinho de café fresco (e receber você na nossa
@@ -1054,7 +1180,11 @@
         <div class="gift-card reveal-up" data-category="honeymoon" data-price="350.00">
           <span class="gift-category-tag tag-honeymoon">Lua de Mel</span>
           <div class="gift-thumb-wrap">
-            <img src="assets/images/gift-passeio-barco.jpg" alt="Passeio de Barco & Mergulho" class="gift-thumb-img" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="86px"
+                srcset="assets/images/otimizadas/gift-passeio-barco-192.webp 192w, assets/images/otimizadas/gift-passeio-barco-288.webp 288w">
+              <img src="assets/images/gift-passeio-barco.jpg" alt="Passeio de Barco & Mergulho" class="gift-thumb-img" loading="lazy" width="1024" height="1024" decoding="async">
+            </picture>
           </div>
           <h3 class="gift-title">Passeio de Barco & Mergulho</h3>
           <p class="gift-desc">Um dia inteiro navegando por águas cristalinas na nossa lua de mel para guardarmos
@@ -1067,7 +1197,11 @@
         <div class="gift-card reveal-up" data-category="home" data-price="420.00">
           <span class="gift-category-tag tag-home">Nosso Lar</span>
           <div class="gift-thumb-wrap">
-            <img src="assets/images/gift-tacas-cristal.jpg" alt="Aparelho de Jantar & Taças de Cristal" class="gift-thumb-img" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="86px"
+                srcset="assets/images/otimizadas/gift-tacas-cristal-192.webp 192w, assets/images/otimizadas/gift-tacas-cristal-288.webp 288w">
+              <img src="assets/images/gift-tacas-cristal.jpg" alt="Aparelho de Jantar & Taças de Cristal" class="gift-thumb-img" loading="lazy" width="1024" height="1024" decoding="async">
+            </picture>
           </div>
           <h3 class="gift-title">Aparelho de Jantar & Taças</h3>
           <p class="gift-desc">Para montarmos aquela mesa posta caprichada nos almoços de domingo e jantares especiais
@@ -1080,7 +1214,11 @@
         <div class="gift-card reveal-up" data-category="home" data-price="550.00">
           <span class="gift-category-tag tag-home">Nosso Lar</span>
           <div class="gift-thumb-wrap">
-            <img src="assets/images/gift-aspirador-robo.jpg" alt="Robô Aspirador Salva-Casamentos" class="gift-thumb-img" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="86px"
+                srcset="assets/images/otimizadas/gift-aspirador-robo-192.webp 192w, assets/images/otimizadas/gift-aspirador-robo-288.webp 288w">
+              <img src="assets/images/gift-aspirador-robo.jpg" alt="Robô Aspirador Salva-Casamentos" class="gift-thumb-img" loading="lazy" width="1024" height="1024" decoding="async">
+            </picture>
           </div>
           <h3 class="gift-title">Robô Aspirador Salva-Casamentos</h3>
           <p class="gift-desc">A tecnologia trabalhando a favor da paz conjugal para ninguém precisar discutir sobre
@@ -1093,7 +1231,11 @@
         <div class="gift-card reveal-up" data-category="honeymoon" data-price="380.00">
           <span class="gift-category-tag tag-honeymoon">Lua de Mel</span>
           <div class="gift-thumb-wrap">
-            <img src="assets/images/gift-dia-spa.jpg" alt="Dia de Spa & Massagem Relaxante para o Casal" class="gift-thumb-img" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="86px"
+                srcset="assets/images/otimizadas/gift-dia-spa-192.webp 192w, assets/images/otimizadas/gift-dia-spa-288.webp 288w">
+              <img src="assets/images/gift-dia-spa.jpg" alt="Dia de Spa & Massagem Relaxante para o Casal" class="gift-thumb-img" loading="lazy" width="1024" height="1024" decoding="async">
+            </picture>
           </div>
           <h3 class="gift-title">Dia de Spa & Massagem Relaxante</h3>
           <p class="gift-desc">Para aliviar toda a ansiedade dos preparativos e relaxarmos juntos com óleos essenciais e pedras quentes na lua de mel!</p>
@@ -1105,7 +1247,11 @@
         <div class="gift-card reveal-up" data-category="honeymoon" data-price="750.00">
           <span class="gift-category-tag tag-honeymoon">Lua de Mel</span>
           <div class="gift-thumb-wrap">
-            <img src="assets/images/gift-passagens-aereas.jpg" alt="Cota das Passagens Aéreas" class="gift-thumb-img" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="86px"
+                srcset="assets/images/otimizadas/gift-passagens-aereas-192.webp 192w, assets/images/otimizadas/gift-passagens-aereas-288.webp 288w">
+              <img src="assets/images/gift-passagens-aereas.jpg" alt="Cota das Passagens Aéreas" class="gift-thumb-img" loading="lazy" width="1024" height="1024" decoding="async">
+            </picture>
           </div>
           <h3 class="gift-title">Cota das Passagens Aéreas</h3>
           <p class="gift-desc">Um empurrãozinho generoso nas milhas para nos levar rumo à viagem mais inesquecível das
@@ -1124,7 +1270,7 @@
           <div class="custom-price-input-wrap">
             <span>R$</span>
             <input type="number" id="custom-gift-input" class="custom-price-input" placeholder="Ex: 200" min="1"
-              step="any">
+              step="0.01" inputmode="decimal" aria-label="Valor do presente em reais">
           </div>
           <button type="button" class="btn-gift-action">Presentear com PIX</button>
         </div>
@@ -1148,17 +1294,20 @@
 
       <div class="rsvp-wrapper reveal-up">
         <form id="rsvp-form">
+            <div class="campo-isca" aria-hidden="true">
+              <label>Não preencha este campo <input type="text" name="site" tabindex="-1" autocomplete="off"></label>
+            </div>
           <div class="rsvp-form-grid">
 
             <div class="form-group col-full">
               <label class="form-label" for="rsvp-name">Seu Nome Completo *</label>
-              <input type="text" id="rsvp-name" name="name" class="form-input" placeholder="Ex: Camila Silva Oliveira"
+              <input type="text" id="rsvp-name" name="name" autocomplete="name" maxlength="120" class="form-input" placeholder="Ex: Camila Silva Oliveira"
                 required>
             </div>
 
             <div class="form-group">
               <label class="form-label" for="rsvp-phone">WhatsApp / Celular *</label>
-              <input type="tel" id="rsvp-phone" name="phone" class="form-input" placeholder="(11) 99999-9999" required>
+              <input type="tel" id="rsvp-phone" name="phone" autocomplete="tel" maxlength="30" class="form-input" placeholder="(11) 99999-9999" required>
             </div>
 
             <div class="form-group">
@@ -1167,20 +1316,20 @@
                 <option value="1">Apenas eu (1 pessoa)</option>
                 <option value="2">2 pessoas (eu + 1 acompanhante)</option>
                 <option value="3">3 pessoas (família)</option>
-                <option value="4">4 pessoas ou mais</option>
+                <option value="4 ou mais">4 pessoas ou mais</option>
               </select>
             </div>
 
             <!-- Campo dinâmico para nome dos acompanhantes -->
             <div class="form-group col-full" id="companions-field-wrap" style="display: none;">
               <label class="form-label" for="rsvp-companions">Nome(s) do(s) Acompanhante(s)</label>
-              <input type="text" id="rsvp-companions" name="companions" class="form-input"
+              <input type="text" id="rsvp-companions" name="companions" maxlength="500" class="form-input"
                 placeholder="Digite o nome completo de quem irá com você">
             </div>
 
             <div class="form-group col-full">
-              <label class="form-label">Você poderá comparecer?</label>
-              <div class="radio-attendance-group">
+              <span class="form-label" id="rsvp-attending-label">Você poderá comparecer?</span>
+              <div class="radio-attendance-group" role="radiogroup" aria-labelledby="rsvp-attending-label">
                 <label class="radio-attendance-card selected">
                   <input type="radio" name="attending" value="sim" checked>
                   <span>🎉 Sim, estarei lá celebrando!</span>
@@ -1195,18 +1344,20 @@
             <div class="form-group col-full">
               <label class="form-label" for="rsvp-diet">Restrição alimentar ou alguma música que não pode faltar na
                 pista?</label>
-              <textarea id="rsvp-diet" name="diet" rows="2" class="form-textarea"
+              <textarea id="rsvp-diet" name="diet" maxlength="1000" rows="2" class="form-textarea"
                 placeholder="Ex: Sou vegetariano / Toca Evidências!"></textarea>
             </div>
 
           </div>
 
-          <button type="submit" class="btn-primary" style="width: 100%;">
-            Confirmar Presença Agora
+          <button type="submit" class="btn-primary" style="width: 100%;"
+            data-texto-ligado="Confirmar Presença Agora">
+            Continuar para o WhatsApp
           </button>
 
-          <p class="rsvp-note">
-            🔒 Ao confirmar, você também poderá enviar um aviso rápido direto para o nosso WhatsApp.
+          <p class="rsvp-note"
+            data-texto-ligado="🔒 Ao confirmar, você também poderá enviar um aviso rápido direto para o nosso WhatsApp.">
+            💬 Sua resposta só chega até nós depois que você enviar a mensagem no WhatsApp.
           </p>
         </form>
       </div>
@@ -1233,26 +1384,36 @@
             Escreva seu Recado 🌺
           </h3>
           <form id="guestbook-form">
+            <div class="campo-isca" aria-hidden="true">
+              <label>Não preencha este campo <input type="text" name="site" tabindex="-1" autocomplete="off"></label>
+            </div>
             <div class="form-group" style="margin-bottom: 1.2rem;">
               <label class="form-label" for="guest-name">Seu Nome *</label>
-              <input type="text" id="guest-name" class="form-input" placeholder="Ex: Padrinhos Gabriel e Luísa"
+              <input type="text" id="guest-name" name="name" autocomplete="name" maxlength="120" class="form-input" placeholder="Ex: Padrinhos Gabriel e Luísa"
                 required>
             </div>
             <div class="form-group" style="margin-bottom: 1.5rem;">
               <label class="form-label" for="guest-message">Sua Mensagem *</label>
-              <textarea id="guest-message" class="form-textarea" rows="4"
+              <textarea id="guest-message" name="message" maxlength="1000" class="form-textarea" rows="4"
                 placeholder="Escreva aqui seus votos de amor e alegria para a Maria Helena e o Breno..."
                 required></textarea>
             </div>
-            <button type="submit" class="btn-primary" style="width: 100%;">
-              Publicar no Mural
+            <button type="submit" class="btn-primary" style="width: 100%;" data-texto-ligado="Enviar para o Mural">
+              Continuar para o WhatsApp
             </button>
+            <p class="rsvp-note" data-texto-ligado="Seu recado aparece no mural depois que a gente aprovar.">
+              💬 Por enquanto os recados não são publicados aqui: eles chegam até nós pelo WhatsApp.
+            </p>
           </form>
         </div>
 
         <!-- Lista de mensagens -->
-        <div class="guestbook-messages-stream reveal-up" id="guestbook-messages">
-          <!-- As mensagens são injetadas pelo JavaScript dinamicamente -->
+        <div class="guestbook-messages-stream reveal-up" id="guestbook-messages" tabindex="0" role="region"
+          aria-label="Recados dos convidados">
+          <!-- Com o registro ligado, o JavaScript carrega aqui os recados aprovados -->
+          <p class="guestbook-empty" id="guestbook-status" role="status">
+            Queremos muito ler o seu recado! Use o formulário e envie para o nosso WhatsApp. 🌺
+          </p>
         </div>
       </div>
     </div>
@@ -1301,6 +1462,8 @@
     </div>
   </section>
 
+  </main>
+
   <!-- ==========================================================================
        FOOTER
        ========================================================================== -->
@@ -1332,7 +1495,7 @@
       <p class="modal-subtitle" id="modal-gift-val">R$ 100,00</p>
 
       <div class="pix-qr-container">
-        <img id="pix-qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=13997766522" alt="QR Code PIX oficial para pagamento" width="200" height="200">
+        <img id="pix-qr-img" alt="QR Code PIX para pagamento" width="200" height="200">
       </div>
 
       <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.5rem;">
@@ -1367,28 +1530,21 @@
   </div>
 
   <!-- ==========================================================================
-       MODAL DE SUCESSO RSVP
+       MODAL DE RESPOSTA (PRESENÇA E RECADOS) - textos definidos no main.js
        ========================================================================== -->
-  <div class="modal-overlay" id="rsvp-success-modal" role="dialog" aria-modal="true">
+  <div class="modal-overlay" id="reply-modal" role="dialog" aria-modal="true" aria-labelledby="reply-title"
+    aria-describedby="reply-text">
     <div class="modal-card">
-      <button class="modal-close-btn" id="rsvp-success-close" aria-label="Fechar modal">✕</button>
+      <button type="button" class="modal-close-btn" id="reply-close" aria-label="Fechar modal">✕</button>
 
       <div class="modal-icon-badge" style="background: var(--tropical-green-light); color: var(--tropical-green);">🌺
       </div>
-      <h3 class="modal-title">Resposta Registrada!</h3>
-      <p class="modal-subtitle" style="margin-bottom: 1.5rem;">
-        Muito obrigado pelo carinho! Para garantir que já fique salvo direto no nosso celular, clique no botão abaixo
-        para nos mandar a confirmação pelo WhatsApp:
-      </p>
+      <h3 class="modal-title" id="reply-title"></h3>
+      <p class="modal-subtitle" id="reply-text" style="margin-bottom: 1.5rem;"></p>
 
       <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-        <a id="rsvp-whatsapp-confirm" href="#" target="_blank" rel="noopener" class="btn-primary">
-          💬 Enviar Confirmação no WhatsApp
-        </a>
-        <button type="button" class="btn-secondary"
-          onclick="document.getElementById('rsvp-success-modal').classList.remove('active'); document.body.style.overflow = '';">
-          Fechar
-        </button>
+        <a id="reply-whatsapp" href="#" target="_blank" rel="noopener" class="btn-primary"></a>
+        <button type="button" class="btn-secondary" id="reply-dismiss">Fechar</button>
       </div>
     </div>
   </div>
@@ -1404,7 +1560,7 @@
         <!-- Coluna da Foto com Botões Anterior/Próximo -->
         <div class="lookbook-modal-img-col">
           <button class="lookbook-nav-btn prev-btn" id="lookbook-prev-btn" aria-label="Look anterior">‹</button>
-          <img id="modal-look-img" src="" alt="Look de Casamento">
+          <img id="modal-look-img" alt="Look de Casamento">
           <button class="lookbook-nav-btn next-btn" id="lookbook-next-btn" aria-label="Próximo look">›</button>
         </div>
 
@@ -1436,7 +1592,8 @@
   </div>
 
   <!-- Script Principal (com controle de versão para atualização imediata) -->
-  <script src="assets/js/main.js?v=2.4"></script>
+  <script src="assets/js/config.js?v=1"></script>
+  <script src="assets/js/main.js?v=2.5"></script>
 </body>
 
 </html>
